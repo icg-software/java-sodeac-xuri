@@ -12,12 +12,13 @@ public class ExtensionRegistrationTest
 	@Test
 	public void test001Scheme()
 	{
+		@SuppressWarnings("unused")
 		URIParser parser = new URIParser();
 		
 		new URI("http://de.wikipedia.org/wiki/Uniform_Resource_Identifier");
 		
 		int sizeBefore = URIParser.getDecodingExtensionHandler(null, null).size();
-		IDecodingExtensionHandler<String> decodingExtension = new IDecodingExtensionHandler()
+		IDecodingExtensionHandler<String> decodingExtension = new IDecodingExtensionHandler<String>()
 		{
 			
 			@Override

@@ -5,7 +5,6 @@ import static org.junit.Assert.*;
 import org.junit.FixMethodOrder;
 import org.junit.Test;
 import org.junit.runners.MethodSorters;
-import org.sodeac.xuri.URI;
 import org.sodeac.xuri.ldapfilter.Attribute;
 import org.sodeac.xuri.ldapfilter.AttributeLinker;
 import org.sodeac.xuri.ldapfilter.ComparativeOperator;
@@ -221,7 +220,11 @@ public class SimpleParserTest
 		assertEquals("subauthority[x] should contains correct expression","eventdispatcher(id=default)(&(timeout=1000)(mode=soft))", uri.getAuthority().getSubComponentList().get(2).getExpression());
 		assertEquals("subauthority[x] should contains correct value","eventdispatcher", uri.getAuthority().getSubComponentList().get(2).getValue());
 		assertEquals("subauthority[x] should contains correct extension.size",2, uri.getAuthority().getSubComponentList().get(2).getExtensionList().size());
+		
+		@SuppressWarnings("unchecked")
 		IExtension<IFilterItem> filter1Extension = (IExtension<IFilterItem>)uri.getAuthority().getSubComponentList().get(2).getExtensionList().get(0);
+		
+		@SuppressWarnings("unchecked")
 		IExtension<IFilterItem> filter2Extension = (IExtension<IFilterItem>)uri.getAuthority().getSubComponentList().get(2).getExtensionList().get(1);
 		
 		Attribute filter1 = (Attribute)filter1Extension.decodeFromString(filter1Extension.getExpression());
